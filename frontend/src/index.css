@@ -23,7 +23,7 @@ body {
 }
 
 .app {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 1rem 4rem;
 }
@@ -83,8 +83,22 @@ h2 {
 .deck-list a {
   display: flex;
   justify-content: space-between;
+  flex: 1;
   text-decoration: none;
   color: var(--text);
+}
+
+.deck-list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .deck-list p {
@@ -130,6 +144,16 @@ button:hover {
   filter: brightness(1.1);
 }
 
+button:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  filter: none;
+}
+
 .card-table {
   width: 100%;
   border-collapse: collapse;
@@ -141,6 +165,10 @@ button:hover {
   text-align: left;
   padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--border);
+}
+
+.card-table td button + button {
+  margin-left: 0.4rem;
 }
 
 .commander-tag {
@@ -195,4 +223,38 @@ button:hover {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
+}
+
+.deck-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.deck-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-row {
+  cursor: pointer;
+}
+
+.card-row:hover {
+  background: var(--panel);
+}
+
+.card-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.card-sidebar h2 {
+  margin-top: 0;
 }

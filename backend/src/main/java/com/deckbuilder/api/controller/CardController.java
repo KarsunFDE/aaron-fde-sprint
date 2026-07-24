@@ -28,8 +28,8 @@ public class CardController {
     public CardSearchResponse search(@RequestParam(defaultValue = "") String query,
                                      @RequestParam(defaultValue = "1") int page,
                                      @RequestParam(defaultValue = "20") int size) {
-        Page<Card> result = cards.findByNameContainingIgnoreCase(
-                query, PageRequest.of(page, size, Sort.by("name")));
+        Page<Card> result = cards.findByNameContainingIgnoreCaseOrTypeLineContainingIgnoreCase(
+                query, query, PageRequest.of(Math.max(page - 1, 0), size, Sort.by("name")));
         List<CardResponse> hits = result.getContent().stream().map(CardResponse::from).toList();
         return new CardSearchResponse(hits, page, result.getTotalElements());
     }

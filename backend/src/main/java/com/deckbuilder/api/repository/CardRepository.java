@@ -10,4 +10,7 @@ import java.util.UUID;
 public interface CardRepository extends JpaRepository<Card, UUID> {
 
     Page<Card> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
+    Page<Card> findByNameContainingIgnoreCaseOrTypeLineContainingIgnoreCase(
+            String name, String typeLine, Pageable pageable);
 }
